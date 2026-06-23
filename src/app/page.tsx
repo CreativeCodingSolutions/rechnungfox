@@ -7,6 +7,7 @@ import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import html2canvas from "html2canvas";
 import jsPDF from "jspdf";
+import { generateXRechnung, downloadXRechnung } from "@/lib/erechnung";
 import {
   formatCurrency,
   generateInvoiceNumber,
@@ -192,6 +193,15 @@ export default function Home() {
         <div className="mb-6 flex gap-2 no-print">
           <Button onClick={handlePrint} disabled={pdfLoading}>
             {pdfLoading ? "PDF wird erstellt..." : "PDF herunterladen"}
+          </Button>
+          <Button
+            variant="outline"
+            onClick={() => {
+              const xml = generateXRechnung(invoice);
+              downloadXRechnung(xml, `Rechnung_${invoice.invoiceNumber}.xml`);
+            }}
+          >
+            E-Rechnung (XML)
           </Button>
           <Button variant="outline" onClick={() => setPreview(false)}>
             Zurück zum Bearbeiten
